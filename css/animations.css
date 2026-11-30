@@ -1,0 +1,381 @@
+/* ============================================================
+   ANIMATIONS — couche d'effets (ne modifie pas la structure MVC)
+   ============================================================ */
+body {
+  background: var(--navy-950);
+}
+#fx-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.book {
+  z-index: 1;
+}
+.page {
+  background: radial-gradient(
+    1200px 700px at 85% -10%,
+    rgba(107, 134, 255, 0.16),
+    transparent 60%
+  );
+}
+
+/* écran d'intro : iris qui se referme */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--navy-950);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 1.2s cubic-bezier(0.8, 0, 0.2, 1);
+}
+#intro.out {
+  clip-path: circle(0 at 50% 50%);
+  pointer-events: none;
+}
+#intro svg {
+  width: 120px;
+  transform: rotate(-90deg);
+}
+#intro circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 327;
+  stroke-dashoffset: 327;
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+#intro b {
+  font: 600 1.8rem var(--serif);
+  margin-top: -80px;
+  position: relative;
+}
+#intro p {
+  margin: 48px 0 0;
+  color: var(--white-dim);
+  font-size: 0.9rem;
+}
+
+/* curseur */
+#fx-dot,
+#fx-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 190;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+}
+#fx-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+}
+#fx-ring {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #fff;
+  transition:
+    width 0.25s,
+    height 0.25s,
+    margin 0.25s;
+}
+html.fx-hover #fx-ring {
+  width: 64px;
+  height: 64px;
+  margin: -13px 0 0 -13px;
+}
+html:not(.fx-cursor) #fx-dot,
+html:not(.fx-cursor) #fx-ring {
+  display: none;
+}
+html.fx-cursor * {
+  cursor: none !important;
+}
+
+/* entrée en cascade du contenu de chaque page */
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px) rotateX(-25deg);
+    filter: blur(8px);
+  }
+}
+@keyframes fx-pop {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.8) rotateX(30deg);
+    filter: blur(6px);
+  }
+}
+.page.active .page-inner > *:not(.grid-boxes):not(.wip-list) {
+  animation: fx-rise 0.9s calc(0.35s + var(--i, 0) * 90ms) backwards
+    cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.page.active .box,
+.page.active .wip-item {
+  animation: fx-pop 0.8s calc(0.45s + var(--i, 0) * 80ms) backwards
+    cubic-bezier(0.2, 1.3, 0.3, 1);
+}
+.box.fx-tilt {
+  transition: box-shadow 0.3s;
+}
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(107, 134, 255, 0.28),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.box.fx-tilt::before {
+  opacity: 1;
+}
+
+/* couverture : lettres qui tombent, citation tapée, logos en orbite */
+.cover-name .ch {
+  display: inline-block;
+  transition:
+    transform 0.3s,
+    color 0.3s;
+}
+.cover-name .ch:hover {
+  transform: translateY(-14px) rotate(-6deg);
+  color: var(--accent-soft);
+}
+.page.active .cover-name .ch {
+  animation: fx-drop 1s calc(0.5s + var(--k) * 110ms) backwards
+    cubic-bezier(0.2, 1.5, 0.3, 1);
+}
+@keyframes fx-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-150%) rotate(-25deg) scale(1.7);
+    filter: blur(10px);
+  }
+}
+.cover-name {
+  text-shadow: 0 0 50px rgba(107, 134, 255, 0.55);
+}
+.cover-quote.typing::after {
+  content: "|";
+  margin-left: 2px;
+  animation: fx-bl 0.8s steps(1) infinite;
+}
+@keyframes fx-bl {
+  50% {
+    opacity: 0;
+  }
+}
+.orbit {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  width: min(36vw, 380px);
+  aspect-ratio: 1;
+  margin-top: calc(min(36vw, 380px) / -2);
+  pointer-events: none;
+  z-index: 0;
+}
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px dashed rgba(169, 184, 255, 0.35);
+  border-radius: 50%;
+  animation: fx-spin 40s linear infinite;
+}
+.orbit i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  box-shadow: 0 0 30px rgba(107, 134, 255, 0.7);
+  animation: fx-orb 22s linear infinite;
+  animation-delay: calc(var(--k) * -3.67s);
+}
+@keyframes fx-orb {
+  from {
+    transform: rotate(0) translateX(min(15vw, 160px)) rotate(0);
+  }
+  to {
+    transform: rotate(360deg) translateX(min(15vw, 160px)) rotate(-360deg);
+  }
+}
+@keyframes fx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 860px) {
+  .orbit {
+    display: none;
+  }
+}
+
+/* photo : anneau tournant */
+.profile-photo {
+  position: relative;
+}
+.profile-photo::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 60%, var(--accent));
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    #0000 calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    #0000 calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+  animation: fx-spin 3s linear infinite;
+}
+
+/* compétences : logos flottants */
+.skill-logo i {
+  display: inline-block;
+  animation: fx-float 3s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.4s);
+}
+@keyframes fx-float {
+  50% {
+    transform: translateY(-8px) scale(1.12);
+  }
+}
+.skill-box::after {
+  background: conic-gradient(var(--accent), var(--accent-soft), var(--accent));
+  width: 4px;
+}
+
+/* aperçus de maquettes : squelette qui brille */
+.mockup-thumb {
+  position: relative;
+  overflow: hidden;
+  color: transparent !important;
+  background: linear-gradient(135deg, var(--navy-700), var(--navy-600));
+}
+.mockup-thumb::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 16px;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 22px 0 -2px rgba(255, 255, 255, 0.2),
+    0 44px 0 -2px rgba(255, 255, 255, 0.2),
+    0 66px 0 -2px rgba(255, 255, 255, 0.15);
+}
+.mockup-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: fx-shine 2.4s infinite;
+}
+@keyframes fx-shine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* travail en cours : barres rayées qui se remplissent */
+.page.active .wip-progress-fill {
+  animation: fx-fill 1.8s 0.9s backwards cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fx-fill {
+  from {
+    width: 0 !important;
+  }
+}
+.wip-progress-fill {
+  background: repeating-linear-gradient(
+      45deg,
+      var(--accent) 0 10px,
+      var(--accent-soft) 10px 20px
+    )
+    0 0/28px 28px;
+  animation: fx-stripe 1s linear infinite;
+}
+.page.active .wip-progress-fill {
+  animation:
+    fx-fill 1.8s 0.9s backwards cubic-bezier(0.2, 0.8, 0.2, 1),
+    fx-stripe 1s linear infinite;
+}
+@keyframes fx-stripe {
+  to {
+    background-position: 28px 0;
+  }
+}
+
+/* boutons : ondulation au clic */
+.fx-rp {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  animation: fx-rpl 0.7s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes fx-rpl {
+  to {
+    transform: scale(30);
+    opacity: 0;
+  }
+}
+.btn-primary {
+  box-shadow: 0 0 0 0 rgba(107, 134, 255, 0.6);
+  animation: fx-glow 2.4s infinite;
+}
+@keyframes fx-glow {
+  70% {
+    box-shadow: 0 0 0 14px rgba(107, 134, 255, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fx-bg,
+  .orbit {
+    display: none;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

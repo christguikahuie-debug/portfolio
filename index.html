@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Christ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<button class="toc-toggle" id="tocToggle" aria-label="Sommaire">
+  <span></span><span></span><span></span>
+</button>
+
+<nav class="toc-panel" id="tocPanel">
+  <p class="toc-title">Sommaire</p>
+  <ol id="tocList"></ol>
+</nav>
+
+<main class="book" id="book" aria-live="polite">
+  <!-- pages injected by view.js from model data, structure kept here for the static/no-js fallback and semantics -->
+
+  <!-- PAGE 1 — COUVERTURE -->
+  <section class="page" data-page="0" id="page-cover">
+    <div class="page-inner cover">
+      <span class="eyebrow">Portfolio</span>
+      <h1 class="cover-name">Christ<span class="dot">.</span></h1>
+      <p class="cover-role">Développeur &amp; Créateur d'expériences web</p>
+      <blockquote class="cover-quote">« Le code est une langue silencieuse ; je l'écris pour qu'elle parle. »</blockquote>
+      <div class="cta-row cover-cta-row">
+        <button class="btn btn-ghost btn-load-underline" data-load="underline" id="openBookBtn">
+          <span class="btn-label">Ouvrir le portfolio</span>
+          <span class="btn-loader"></span>
+        </button>
+        <button class="btn btn-outline btn-load-ring" data-load="ring" data-action="call-phone" id="callBtn">
+          <span class="btn-label">Contact</span>
+          <span class="btn-loader"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 — PROFIL -->
+  <section class="page" data-page="1" id="page-profile">
+    <div class="page-inner">
+      <p class="page-kicker">01 — Profil</p>
+      <div class="profile-grid">
+        <div class="profile-photo-wrap">
+          <div class="profile-photo" id="profilePhoto">
+            <span class="photo-placeholder">Photo</span>
+          </div>
+        </div>
+        <div class="profile-info">
+          <h2>Christ</h2>
+          <p class="profile-tagline">Étudiant en informatique — développement web &amp; sécurité</p>
+          <ul class="social-list" id="socialList"></ul>
+        </div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary btn-load-progress" data-load="progress" data-action="download-cv">
+          <span class="btn-label">Télécharger mon CV</span>
+          <span class="btn-loader"><span class="loader-bar"></span></span>
+        </button>
+        <button class="btn btn-outline btn-load-pulse" data-load="pulse" data-action="go-contact">
+          <span class="btn-label">Me contacter</span>
+          <span class="btn-loader"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 — EXPERIENCES -->
+  <section class="page" data-page="2" id="page-experience">
+    <div class="page-inner">
+      <p class="page-kicker">02 — Expériences</p>
+      <h2 class="page-title">Ce que j'ai déjà construit</h2>
+      <div class="grid-boxes grid-10" id="experienceGrid"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 — SERVICES -->
+  <section class="page" data-page="3" id="page-services">
+    <div class="page-inner">
+      <p class="page-kicker">03 — Services</p>
+      <h2 class="page-title">Ce que je peux faire pour vous</h2>
+      <div class="grid-boxes grid-5" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5 — COMPETENCES -->
+  <section class="page" data-page="4" id="page-skills">
+    <div class="page-inner">
+      <p class="page-kicker">04 — Compétences</p>
+      <h2 class="page-title">Langages &amp; outils</h2>
+      <div class="grid-boxes grid-skills" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 6 — MAQUETTES -->
+  <section class="page" data-page="5" id="page-mockups">
+    <div class="page-inner">
+      <p class="page-kicker">05 — Réalisations</p>
+      <h2 class="page-title">Maquettes d'applications</h2>
+      <div class="grid-boxes grid-mockups" id="mockupsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 7 — EN COURS -->
+  <section class="page" data-page="6" id="page-wip">
+    <div class="page-inner">
+      <p class="page-kicker">06 — En cours</p>
+      <h2 class="page-title">Travail en cours de traitement</h2>
+      <div class="wip-list" id="wipList"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 8 — CONTACT -->
+  <section class="page" data-page="7" id="page-contact">
+    <div class="page-inner">
+      <p class="page-kicker">07 — Contact</p>
+      <h2 class="page-title">Envoyez-moi un message</h2>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="cf-name">Nom</label>
+          <input type="text" id="cf-name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="cf-subject">Sujet</label>
+          <input type="text" id="cf-subject" name="subject" required>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-load-dots" data-load="dots">
+          <span class="btn-label">Envoyer le message</span>
+          <span class="btn-loader"><i></i><i></i><i></i></span>
+        </button>
+        <p class="form-feedback" id="formFeedback" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAGE 9 — CARTE DE VISITE -->
+  <section class="page" data-page="8" id="page-card">
+    <div class="page-inner">
+      <p class="page-kicker">08 — Carte de visite</p>
+      <div class="profile-grid card-grid">
+        <div class="profile-photo-wrap">
+          <div class="profile-photo" id="profilePhoto2">
+            <span class="photo-placeholder">Photo</span>
+          </div>
+        </div>
+        <div class="profile-info">
+          <h2>Christ</h2>
+          <ul class="social-list" id="socialList2"></ul>
+          <dl class="meta-list">
+            <div><dt>Localisation</dt><dd id="metaLocation"></dd></div>
+            <div><dt>Disponibilité</dt><dd id="metaAvailability"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="vision-block">
+        <div>
+          <p class="page-kicker small">Vision</p>
+          <p id="visionText"></p>
+        </div>
+        <div>
+          <p class="page-kicker small">Devise</p>
+          <p class="motto" id="mottoText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 10 — PROMPTITUDE -->
+  <section class="page" data-page="9" id="page-readiness">
+    <div class="page-inner cover readiness">
+      <span class="eyebrow">Dernière page</span>
+      <h2 class="cover-name small">Prêt à démarrer</h2>
+      <p class="readiness-text" id="readinessText"></p>
+      <button class="btn btn-primary btn-load-ripple" data-load="ripple" data-action="go-contact">
+        <span class="btn-label">Discutons de votre projet</span>
+        <span class="btn-loader"></span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="page-nav" aria-label="Navigation du livre">
+  <button class="nav-btn btn-load-spin" id="prevBtn" data-load="spin" aria-label="Page précédente">
+    <span class="arrow">‹</span><span class="btn-loader"></span>
+  </button>
+  <span class="page-counter"><span id="pageCurrent">1</span> / <span id="pageTotal">10</span></span>
+  <button class="nav-btn btn-load-spin" id="nextBtn" data-load="spin" aria-label="Page suivante">
+    <span class="arrow">›</span><span class="btn-loader"></span>
+  </button>
+</nav>
+
+<script src="js/model/PortfolioModel.js"></script>
+<script src="js/view/PortfolioView.js"></script>
+<script src="js/controller/PortfolioController.js"></script>
+<script src="js/app.js"></script>
+<script src="js/view/Effects.js"></script>
+</body>
+</html>
