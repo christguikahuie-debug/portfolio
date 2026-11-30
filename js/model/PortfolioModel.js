@@ -29,7 +29,7 @@ class PortfolioModel {
       { label: "Email", url: "mailto:christguikahuie@gmail.com" },
     ];
 
-    this.cvUrl = "assets/CV.docx";
+    this.cvUrl = "assets/CV_Christ_Guikahuie.pdf";
 
     this.experiences = [
       { title: "Le Bon Artisan", sub: "Plateforme marketplace", text: "Mise en relation clients / artisans avec dispatch par secrétaires. Modèle MLD et feuille de route en 8 phases." },
